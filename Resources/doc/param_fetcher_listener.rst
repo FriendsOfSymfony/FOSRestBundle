@@ -124,10 +124,11 @@ configured for the matched controller so that the user does not need to do this 
 
 .. note::
 
-    There is also ``$paramFetcher->all()`` to fetch all configured query
-    parameters at once. And also both ``$paramFetcher->get()`` and
-    ``$paramFetcher->all()`` support and optional ``$strict`` parameter to throw
-    a ``\RuntimeException`` on a validation error.
+    Use ``$paramFetcher->all()`` to fetch all configured parameters at once.
+    By default, ``get()`` and ``all()`` respect each parameter's ``strict`` setting.
+    Pass ``true`` to override it, for example ``$paramFetcher->get('page', true)``
+    or ``$paramFetcher->all(true)``. A validation failure then throws
+    ``FOS\RestBundle\Exception\InvalidParameterException``.
 
 .. note::
 
